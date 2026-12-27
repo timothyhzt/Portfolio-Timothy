@@ -9,7 +9,7 @@ function Navbar() {
     ['Background', '#/background', 'background'],
     ['Skills', '#/skills', 'skills'],
     ['Projects', '#/projects', 'projects'],
-    ['Next', '#/next', 'next']
+    ['Contact', '#/contact', 'contact']
   ];
 
   return (
@@ -40,10 +40,9 @@ function Navbar() {
           </a>
         ))}
       </div>
-      <a className="navbar-link" href={route ? '#/next' : '#footer'} onClick={(event) => {
+      <a className="navbar-link" href="#/contact" onClick={(event) => {
         event.preventDefault();
-        if (route) navigate('next');
-        else document.querySelector('#footer')?.scrollIntoView({ behavior: 'smooth' });
+        navigate('contact');
       }}>
         Contact <span aria-hidden="true">↗</span>
       </a>

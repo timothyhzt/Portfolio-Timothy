@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
 import projects from '../../data/projects';
 import PuzzleDetailPage from '../Transition/PuzzleDetailPage';
@@ -77,8 +77,44 @@ const projectShape = PropTypes.shape({
 });
 
 function ProjectImage({ src, alt, title, caption, className = '' }) {
+  const imageRef = useRef(null);
+  const frameRequestRef = useRef(null);
+  const majorImage = className.includes('project-showcase__image') ||
+    className.includes('project-case-study__hero');
+
+  const handlePointerMove = (event) => {
+    if (!majorImage || event.pointerType !== 'mouse') return;
+    const target = event.currentTarget;
+    const clientX = event.clientX;
+    const clientY = event.clientY;
+    if (frameRequestRef.current) cancelAnimationFrame(frameRequestRef.current);
+    frameRequestRef.current = requestAnimationFrame(() => {
+      if (!target.isConnected) return;
+      const rect = target.getBoundingClientRect();
+      const x = ((clientX - rect.left) / rect.width - 0.5) * 8;
+      const y = ((clientY - rect.top) / rect.height - 0.5) * 8;
+      target.style.setProperty('--image-x', `${x.toFixed(2)}px`);
+      target.style.setProperty('--image-y', `${y.toFixed(2)}px`);
+      target.style.setProperty('--frame-x', `${(x * 0.35).toFixed(2)}px`);
+      target.style.setProperty('--frame-y', `${(y * 0.35).toFixed(2)}px`);
+    });
+  };
+
+  const resetPointer = (event) => {
+    if (!majorImage) return;
+    event.currentTarget.style.setProperty('--image-x', '0px');
+    event.currentTarget.style.setProperty('--image-y', '0px');
+    event.currentTarget.style.setProperty('--frame-x', '0px');
+    event.currentTarget.style.setProperty('--frame-y', '0px');
+  };
+
   return (
-    <figure className={`project-image ${className}`}>
+    <figure
+      ref={imageRef}
+      className={`project-image ${majorImage ? 'project-image--reveal' : ''} ${className}`}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={resetPointer}
+    >
       {hasText(src) ? (
         <img src={src} alt={hasText(alt) ? alt : `${title} screenshot`} loading="lazy" />
       ) : (
@@ -136,7 +172,7 @@ function ProjectShowcase({ project, index }) {
       />
       <div className="project-showcase__copy">
         <div className="project-showcase__eyebrow">
-          <span>{String(index + 1).padStart(2, '0')}{hasText(project.projectType) && ` / ${project.projectType}`}</span>
+          <span className="project-showcase__number"><i aria-hidden="true" />{String(index + 1).padStart(2, '0')}{hasText(project.projectType) && ` / ${project.projectType}`}</span>
           {hasText(project.status) && <span className="project-status"><i aria-hidden="true" />{project.status}</span>}
         </div>
         <h3>{project.title}</h3>
@@ -189,7 +225,7 @@ function ProjectCaseStudy({ project }) {
     <div className="project-case-study">
       <a className="project-case-study__back" href="#/projects">← All projects</a>
       <div className="project-case-study__hero">
-        <ProjectImage src={project.heroImage} alt={project.heroImageAlt} title={project.title} />
+        <ProjectImage src={project.heroImage} alt={project.heroImageAlt} title={project.title} className="project-case-study__hero" />
         <div className="project-case-study__identity">
           {hasText(project.projectType) && <p className="eyebrow">{project.projectType}</p>}
           {hasText(project.subtitle) && <p className="project-case-study__subtitle">{project.subtitle}</p>}
@@ -361,6 +397,7 @@ function Projects() {
         <ProjectCaseStudy project={selectedProject} />
       ) : (
         <div className="projects-showcase">
+          <span className="projects-watermark" aria-hidden="true">Projects</span>
           {projects.map((project, index) => <ProjectShowcase key={project.id} project={project} index={index} />)}
         </div>
       )}

@@ -4,18 +4,170 @@
 	min-height: 100vh;
 	display: flex;
 	align-items: center;
-	background-image: linear-gradient(90deg, rgba(4, 14, 18, .88) 0%, rgba(4, 14, 18, .63) 34%, rgba(4, 14, 18, .08) 72%), url('../src/assets/Background v3.png');
-	background-position: center;
-	background-size: cover;
+	isolation: isolate;
+	overflow: hidden;
+	background: var(--beige);
 	padding-top: 80px;
 	padding-bottom: 110px;
-	
+}
+
+.hero-workspace,
+.hero-grid,
+.hero-rule,
+.hero-circle,
+.hero-mark,
+.hero-crosshair {
+	position: absolute;
+	pointer-events: none;
+}
+
+.hero-workspace {
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+}
+
+.hero-workspace::before {
+	position: absolute;
+	inset: 0;
+	content: "";
+	background:
+		radial-gradient(circle at 82% 48%, rgba(126, 165, 168, .10), transparent 21%),
+		linear-gradient(90deg, rgba(251, 248, 241, .92) 0%, rgba(251, 248, 241, .58) 52%, rgba(251, 248, 241, .18) 100%);
+}
+
+.hero-grid {
+	inset: 0 0 0 38%;
+	opacity: .32;
+	background-image:
+		linear-gradient(rgba(20, 43, 58, .09) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(20, 43, 58, .09) 1px, transparent 1px);
+	background-size: 56px 56px;
+	mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 100%);
+}
+
+.hero-rule {
+	background: rgba(20, 43, 58, .22);
+	transform-origin: left center;
+	animation: hero-rule-enter .55s var(--ease-standard) .18s both;
+}
+
+.hero-rule--top {
+	top: 88px;
+	left: 40px;
+	width: clamp(90px, 13vw, 180px);
+	height: 1px;
+}
+
+.hero-rule--side {
+	top: 88px;
+	right: 40px;
+	width: 1px;
+	height: clamp(80px, 14vh, 150px);
+	transform-origin: top center;
+	animation-name: hero-rule-side-enter;
+}
+
+.hero-circle {
+	border: 1px solid rgba(20, 43, 58, .26);
+	border-radius: 50%;
+	will-change: transform;
+	transition: transform .22s var(--ease-standard);
+}
+
+.hero:hover .hero-circle--large {
+	transform: translate(
+		var(--hero-depth-x, 0px),
+		var(--hero-depth-y, 0px)
+	);
+}
+
+.hero-circle--large {
+	top: 18%;
+	right: clamp(40px, 8vw, 120px);
+	width: clamp(300px, 34vw, 520px);
+	height: clamp(300px, 34vw, 520px);
+	opacity: .78;
+	animation: hero-circle-enter .65s var(--ease-standard) .1s both;
+}
+
+.hero-circle--small {
+	right: clamp(330px, 38vw, 560px);
+	bottom: 17%;
+	width: 34px;
+	height: 34px;
+	border-color: rgba(126, 165, 168, .8);
+	animation: hero-circle-enter .55s var(--ease-standard) .28s both;
+}
+
+.hero-mark {
+	color: rgba(20, 43, 58, .58);
+	font-family: var(--font-primary);
+	font-size: 9px;
+	font-weight: var(--weight-semibold);
+	letter-spacing: var(--tracking-label);
+	text-transform: uppercase;
+	animation: hero-mark-enter .45s var(--ease-standard) .32s both;
+	transition: transform .22s var(--ease-standard);
+}
+
+.hero:hover .hero-mark {
+	transform: translate(
+		var(--hero-depth-x, 0px),
+		var(--hero-depth-y, 0px)
+	);
+}
+
+.hero-mark--top {
+	top: 76px;
+	left: 40px;
+}
+
+.hero-mark--right {
+	right: 40px;
+	bottom: 40px;
+}
+
+.hero-mark--bottom {
+	right: clamp(40px, 8vw, 120px);
+	bottom: 42px;
+}
+
+.hero-crosshair {
+	left: clamp(22px, 3vw, 46px);
+	bottom: clamp(32px, 5vw, 68px);
+	width: 22px;
+	height: 22px;
+	color: rgba(20, 43, 58, .48);
+	animation: hero-mark-enter .45s var(--ease-standard) .38s both;
+}
+
+.hero-crosshair i,
+.hero-crosshair b {
+	position: absolute;
+	display: block;
+	background: currentColor;
+}
+
+.hero-crosshair i {
+	top: 10px;
+	left: 0;
+	width: 22px;
+	height: 1px;
+}
+
+.hero-crosshair b {
+	top: 0;
+	left: 10px;
+	width: 1px;
+	height: 22px;
 }
 
 .hero-portrait {
 	position: absolute;
 	right: clamp(14px, 4vw, 56px);
 	bottom: 0;
+	z-index: 2;
 	width: clamp(360px, 42vw, 610px);
 	max-height: 94%;
 	object-fit: contain;
@@ -25,23 +177,49 @@
 
 .hero-content {
 	position: relative;
-	z-index: 1;
+	z-index: 3;
 	max-width: 760px;
 	margin-left: clamp(0px, 7vw, 90px);
 }
 .hero h1 {
 	margin: 24px 0 30px;
-	color: var(--beige);
+	color: var(--navy);
 	font-size: clamp(48px, 6vw, 82px);
-	font-weight: normal;
+	font-weight: var(--weight-regular);
 	letter-spacing: -.055em;
 	line-height: .96;
 }
 .hero-text {
 	max-width: 390px;
 	margin-bottom: 32px;
-	color: var(--beige);
+	color: var(--navy-light);
 	font-size: 17px;
+}
+
+.hero .button-dark {
+	border: 1px solid var(--navy);
+	background: var(--navy);
+	color: var(--cream);
+}
+
+@keyframes hero-rule-enter {
+	from { transform: scaleX(0); opacity: 0; }
+	to { transform: scaleX(1); opacity: 1; }
+}
+
+@keyframes hero-rule-side-enter {
+	from { transform: scaleY(0); opacity: 0; }
+	to { transform: scaleY(1); opacity: 1; }
+}
+
+@keyframes hero-circle-enter {
+	from { transform: scale(.96); opacity: 0; }
+	to { transform: scale(1); opacity: .78; }
+}
+
+@keyframes hero-mark-enter {
+	from { opacity: 0; }
+	to { opacity: 1; }
 }
 
 @media (max-width: 720px) {
@@ -50,7 +228,35 @@
 		justify-content: center;
 		padding-top: 55px;
 		padding-bottom: 75px;
-		background-position: 62% center;
+	}
+	.hero-grid {
+		inset: 0;
+		opacity: .18;
+		background-size: 44px 44px;
+		mask-image: linear-gradient(180deg, transparent 0%, #000 35%, #000 100%);
+	}
+	.hero-workspace::before {
+		background: linear-gradient(180deg, rgba(251, 248, 241, .92), rgba(242, 234, 219, .82));
+	}
+	.hero-rule--top,
+	.hero-mark--top,
+	.hero-mark--right,
+	.hero-mark--bottom,
+	.hero-crosshair,
+	.hero-circle--small {
+		display: none;
+	}
+	.hero-rule--side {
+		top: 74px;
+		right: 22px;
+		height: 72px;
+	}
+	.hero-circle--large {
+		top: 11%;
+		right: -180px;
+		width: 330px;
+		height: 330px;
+		opacity: .42;
 	}
 	.hero-portrait {
 		opacity: .42;
@@ -64,5 +270,39 @@
 	}
 	.hero h1 {
 		font-size: 32px;
+	}
+}
+
+@media (max-height: 750px) and (min-width: 721px) {
+	.hero {
+		padding-top: 68px;
+		padding-bottom: 72px;
+	}
+	.hero h1 {
+		margin-top: 16px;
+		margin-bottom: 20px;
+		font-size: clamp(44px, 5.2vw, 68px);
+	}
+	.hero-circle--large {
+		top: 12%;
+		width: clamp(280px, 30vw, 420px);
+		height: clamp(280px, 30vw, 420px);
+	}
+	.hero-portrait {
+		width: clamp(330px, 38vw, 520px);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.hero-rule,
+	.hero-circle,
+	.hero-mark,
+	.hero-crosshair {
+		animation: none;
+		opacity: 1;
+	}
+	.hero:hover .hero-circle--large,
+	.hero:hover .hero-mark {
+		transform: none;
 	}
 }

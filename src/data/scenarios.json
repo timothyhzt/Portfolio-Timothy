@@ -1,0 +1,88 @@
+{
+  "section": {
+    "number": "04",
+    "label": "A Little About Me",
+    "heading": "What Would You Do?",
+    "description": "Three everyday situations. Pick whatever feels natural."
+  },
+  "scenarios": [
+    {
+      "id": "free-saturday",
+      "prompt": "You unexpectedly have an entire Saturday free. What's the move?",
+      "options": [
+        {
+          "id": "explore",
+          "shortLabel": "Explore",
+          "title": "Go Somewhere New",
+          "text": "Go somewhere I've never been and figure it out as I go."
+        },
+        {
+          "id": "create",
+          "shortLabel": "Make something",
+          "title": "Make Something",
+          "text": "Spend the day making something I've been meaning to try."
+        },
+        {
+          "id": "friends",
+          "shortLabel": "Meet up",
+          "title": "Find Some Friends",
+          "text": "Text some friends and see what everyone is doing."
+        },
+        {
+          "id": "recharge",
+          "shortLabel": "Stay in",
+          "title": "Take It Easy",
+          "text": "Stay home, recharge, and enjoy having nowhere to be."
+        }
+      ],
+      "myAnswer": "TODO",
+      "myExplanation": "TODO: Briefly explain why you'd choose this.",
+      "matchMessage": "Looks like we'd make the same call.",
+      "differentMessage": "Different choice. Same good Saturday."
+    },
+    {
+      "id": "new-city",
+      "prompt": "You have a free afternoon in a city you've never visited. What's the move?",
+      "options": [
+        { "id": "walk", "shortLabel": "Walk", "title": "Just Start Walking", "text": "No destination. Let the streets decide." },
+        { "id": "landmark", "shortLabel": "Landmark", "title": "Pick the Famous Spot", "text": "See the place everyone recommends." },
+        { "id": "locals", "shortLabel": "Local", "title": "Find Where Locals Go", "text": "Look for the small place with the right atmosphere." },
+        { "id": "view", "shortLabel": "View", "title": "Find a Quiet View", "text": "Choose somewhere calm and take the afternoon in." }
+      ],
+      "myAnswer": "TODO",
+      "myExplanation": "TODO: Briefly explain why you'd choose this.",
+      "matchMessage": "Looks like we'd choose the same way through the city.",
+      "differentMessage": "Different route. We might still end up having a good afternoon."
+    },
+    {
+      "id": "plans-change",
+      "prompt": "Your plans change at the last minute and the evening is wide open. What's Plan B?",
+      "options": [
+        { "id": "cook", "shortLabel": "Cook", "title": "Try a New Recipe", "text": "Turn the extra time into something worth eating." },
+        { "id": "movie", "shortLabel": "Movie", "title": "Watch One Great Movie", "text": "Pick something good and settle in." },
+        { "id": "out", "shortLabel": "Go Out", "title": "Go Somewhere Nearby", "text": "Find a simple reason to leave the house." },
+        { "id": "make", "shortLabel": "Make", "title": "Work on a Small Project", "text": "Use the open evening to make a little progress." }
+      ],
+      "myAnswer": "TODO",
+      "myExplanation": "TODO: Briefly explain why you'd choose this.",
+      "matchMessage": "Looks like we'd make the same backup plan.",
+      "differentMessage": "Different backup plan. The evening is still open."
+    }
+  ],
+  "results": {
+    "eyebrow": "That's it.",
+    "description": "There weren't any right answers. That's kind of the point.",
+    "restartLabel": "Restart",
+    "continueLabel": "Continue",
+    "zeroMatches": "Different instincts. That's probably more interesting.",
+    "oneMatch": "A little overlap, a little difference.",
+    "twoMatches": "Looks like we'd make some similar calls.",
+    "allMatches": "Apparently we'd make a lot of the same decisions.",
+    "matchRanges": [
+      { "min": 0, "max": 0, "heading": "Different instincts. That's probably more interesting." },
+      { "min": 1, "max": 1, "heading": "A little overlap, a little difference." },
+      { "min": 2, "max": 2, "heading": "Looks like we'd make some similar calls." },
+      { "min": 3, "max": 3, "heading": "Apparently we'd make a lot of the same decisions." }
+    ]
+  }
+}

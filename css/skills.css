@@ -18,9 +18,9 @@
 	border: 1px solid rgb(20 43 58 / 22%);
 	background: transparent;
 	color: var(--navy);
-	font-family: Arial, sans-serif;
+	font-family: var(--font-primary);
 	font-size: 10px;
-	font-weight: bold;
+	font-weight: var(--weight-semibold);
 	letter-spacing: .06em;
 	cursor: pointer;
 	transition: color .2s ease, background-color .2s ease, border-color .2s ease;
@@ -58,16 +58,16 @@
 	margin: 0;
 	color: var(--navy);
 	font-size: clamp(20px, 2.4vw, 28px);
-	font-weight: normal;
+	font-weight: var(--weight-regular);
 	letter-spacing: -.04em;
 }
 
 .skills-category__heading > span {
 	color: var(--blue);
-	font-family: Arial, sans-serif;
+	font-family: var(--font-primary);
 	font-size: 10px;
-	font-weight: bold;
-	letter-spacing: .12em;
+	font-weight: var(--weight-semibold);
+	letter-spacing: var(--tracking-label);
 }
 
 .skills-list {
@@ -104,9 +104,10 @@
 	border: 1px solid rgb(20 43 58 / 22%);
 	background: rgb(251 248 241 / 56%);
 	color: var(--navy-light);
-	font-family: Arial, sans-serif;
+	border-radius: 50%;
+	font-family: var(--font-primary);
 	font-size: 13px;
-	font-weight: bold;
+	font-weight: var(--weight-semibold);
 	text-transform: uppercase;
 	transition: background-color .2s ease, color .2s ease, transform .2s ease;
 }
@@ -134,9 +135,9 @@
 
 .skill-row__category {
 	color: var(--navy-light);
-	font-family: Arial, sans-serif;
+	font-family: var(--font-primary);
 	font-size: 9px;
-	letter-spacing: .08em;
+	letter-spacing: var(--tracking-wide);
 	text-transform: uppercase;
 }
 
@@ -144,9 +145,9 @@
 	padding: 6px 9px;
 	border: 1px solid rgb(20 43 58 / 18%);
 	color: var(--navy);
-	font-family: Arial, sans-serif;
+	font-family: var(--font-primary);
 	font-size: 9px;
-	font-weight: bold;
+	font-weight: var(--weight-semibold);
 	letter-spacing: .04em;
 	white-space: nowrap;
 }
@@ -154,24 +155,24 @@
 .skill-level--unset {
 	border-style: dashed;
 	color: var(--navy-light);
-	font-weight: normal;
+	font-weight: var(--weight-regular);
 }
 
 .skill-row__recent {
 	padding: 5px 7px;
 	background: #d7e4dc;
 	color: #34584c;
-	font-family: Arial, sans-serif;
+	font-family: var(--font-primary);
 	font-size: 8px;
-	font-weight: bold;
-	letter-spacing: .08em;
+	font-weight: var(--weight-semibold);
+	letter-spacing: var(--tracking-wide);
 	text-transform: uppercase;
 }
 
 .skill-row__chevron {
 	justify-self: end;
 	color: var(--blue);
-	font-family: Arial, sans-serif;
+	font-family: var(--font-primary);
 	font-size: 20px;
 	line-height: 1;
 }
@@ -202,7 +203,7 @@
 .skill-detail-content__learning {
 	margin: 0;
 	color: var(--navy-light);
-	font-family: Arial, sans-serif;
+	font-family: var(--font-primary);
 	font-size: 13px;
 	line-height: 1.65;
 }
@@ -218,10 +219,10 @@
 .skill-evidence h4 {
 	margin: 0 0 8px;
 	color: var(--navy);
-	font-family: Arial, sans-serif;
+	font-family: var(--font-primary);
 	font-size: 9px;
-	font-weight: bold;
-	letter-spacing: .12em;
+	font-weight: var(--weight-semibold);
+	letter-spacing: var(--tracking-label);
 	text-transform: uppercase;
 }
 
@@ -239,7 +240,7 @@
 	padding: 6px 8px;
 	border: 1px solid rgb(20 43 58 / 15%);
 	color: var(--navy-light);
-	font-family: Arial, sans-serif;
+	font-family: var(--font-primary);
 	font-size: 10px;
 }
 
@@ -255,9 +256,9 @@
 	padding: 5px 0;
 	border-bottom: 1px solid rgb(20 43 58 / 13%);
 	color: var(--navy);
-	font-family: Arial, sans-serif;
+	font-family: var(--font-primary);
 	font-size: 11px;
-	font-weight: bold;
+	font-weight: var(--weight-semibold);
 }
 
 .skill-evidence a:hover span:first-child {
@@ -269,7 +270,7 @@
 	margin-left: auto;
 	color: var(--navy-light);
 	font-size: 8px;
-	font-weight: normal;
+	font-weight: var(--weight-regular);
 }
 
 .skill-evidence__arrow {
@@ -281,10 +282,10 @@
 	grid-column: 1 / -1;
 	margin: 0;
 	color: #34584c;
-	font-family: Arial, sans-serif;
+	font-family: var(--font-primary);
 	font-size: 9px;
-	font-weight: bold;
-	letter-spacing: .09em;
+	font-weight: var(--weight-semibold);
+	letter-spacing: var(--tracking-wide);
 	text-transform: uppercase;
 }
 
@@ -306,7 +307,7 @@
 	margin: 0 0 10px;
 	color: var(--cream);
 	font-size: clamp(29px, 4vw, 43px);
-	font-weight: normal;
+	font-weight: var(--weight-regular);
 	letter-spacing: -.05em;
 	line-height: 1;
 }
@@ -319,7 +320,7 @@
 	max-width: 250px;
 	margin: 0;
 	color: #d6dfd8;
-	font-family: Arial, sans-serif;
+	font-family: var(--font-primary);
 	font-size: 12px;
 	line-height: 1.6;
 }

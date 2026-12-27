@@ -175,10 +175,10 @@
 
 .lesson-label {
 	color: var(--blue);
-	font-family: Arial, sans-serif;
+	font-family: var(--font-primary);
 	font-size: 11px;
-	font-weight: bold;
-	letter-spacing: .1em;
+	font-weight: var(--weight-semibold);
+	letter-spacing: var(--tracking-wide);
 	text-transform: uppercase;
 }
 
@@ -186,7 +186,7 @@
 	margin: 15px 0 0;
 	color: var(--navy);
 	font-size: clamp(26px, 2.8vw, 38px);
-	font-weight: normal;
+	font-weight: var(--weight-regular);
 	line-height: 1.1;
 }
 
@@ -224,10 +224,10 @@
 	border-radius: 999px;
 	background: var(--blue);
 	color: #fff;
-	font-family: Arial, sans-serif;
+	font-family: var(--font-primary);
 	font-size: 10px;
-	font-weight: bold;
-	letter-spacing: .08em;
+	font-weight: var(--weight-semibold);
+	letter-spacing: var(--tracking-wide);
 	text-transform: uppercase;
 }
 
@@ -242,7 +242,7 @@
 .thesis-preview-copy strong {
 	color: var(--navy);
 	font-size: 18px;
-	font-weight: bold;
+	font-weight: var(--weight-semibold);
 	flex: 1;
 	display: flex;
 	align-items: center;
@@ -259,10 +259,10 @@
 
 .thesis-preview-link {
 	color: var(--blue);
-	font-family: Arial, sans-serif;
+	font-family: var(--font-primary);
 	font-size: 11px;
-	font-weight: bold;
-	letter-spacing: .08em;
+	font-weight: var(--weight-semibold);
+	letter-spacing: var(--tracking-wide);
 	text-transform: uppercase;
 	text-decoration: none;
 	white-space: nowrap;
@@ -270,17 +270,17 @@
 
 .lesson-reflection span {
 	color: var(--navy-light);
-	font-family: Arial, sans-serif;
+	font-family: var(--font-primary);
 	font-size: 10px;
-	font-weight: bold;
-	letter-spacing: .1em;
+	font-weight: var(--weight-semibold);
+	letter-spacing: var(--tracking-wide);
 	text-transform: uppercase;
 }
 
 .lesson-item p, .project-card p {
 	margin: 0;
 	color: var(--navy-light);
-	font-family: Arial, sans-serif;
+	font-family: var(--font-primary);
 	font-size: 14px;
 	line-height: 1.6;
 }

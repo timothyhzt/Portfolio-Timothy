@@ -1,0 +1,54 @@
+{
+  "sectionNumber": "06",
+  "label": "Contact",
+  "heading": [
+    "LET’S",
+    "TALK."
+  ],
+  "intro": "TODO: Write a short contact message.",
+  "email": "timothytu0807@gmail.com",
+  "resumeUrl": "/resume.pdf",
+  "name": "Timothy Tu",
+  "status": {
+    "enabled": false,
+    "label": "Right Now",
+    "text": "TODO: Add a short current-status message."
+  },
+  "links": [
+    {
+      "id": "resume",
+      "number": "01",
+      "label": "Resume",
+      "description": "",
+      "microcopy": "",
+      "url": ""
+    },
+    {
+      "id": "github",
+      "number": "02",
+      "label": "GitHub",
+      "description": "",
+      "microcopy": "",
+      "url": "https://github.com/timothyhzt",
+      "external": true
+    },
+    {
+      "id": "linkedin",
+      "number": "03",
+      "label": "LinkedIn",
+      "description": "",
+      "microcopy": "",
+      "url": "https://www.linkedin.com/in/timothy-hz-tu",
+      "external": true
+    },
+    {
+      "id": "instagram",
+      "number": "04",
+      "label": "Instagram",
+      "description": "",
+      "microcopy": "",
+      "url": "https://www.instagram.com/timothyhztu/?hl=en",
+      "external": true
+    }
+  ]
+}

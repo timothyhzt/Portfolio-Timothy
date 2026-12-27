@@ -4,7 +4,7 @@ import gsap from 'gsap';
 
 const PuzzleTransitionContext = createContext(null);
 
-const routeComponents = new Set(['background', 'passions', 'skills', 'process', 'projects', 'next']);
+const routeComponents = new Set(['background', 'passions', 'skills', 'process', 'projects', 'contact']);
 
 const getRoute = () => {
   if (!window.location.hash.startsWith('#/')) return null;
@@ -443,7 +443,7 @@ export function PuzzleTransitionProvider({ children }) {
     });
 
     const destinationPage = destinationElement.closest('.dedicated-page');
-    const destinationContent = destinationPage?.querySelector('.section-content, .reflection, .site-footer');
+    const destinationContent = destinationPage?.querySelector('.section-content, .reflection');
 
     timelineRef.current = gsap.timeline();
     const startRotation = Number(gsap.getProperty(clone, 'rotation')) || 0;

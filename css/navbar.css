@@ -4,9 +4,9 @@
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	font-family: Arial, sans-serif;
+	font-family: var(--font-primary);
 	font-size: 12px;
-	letter-spacing: .08em;
+	letter-spacing: var(--tracking-wide);
 	text-transform: uppercase;
 }
 .navbar-logo {
@@ -15,7 +15,7 @@
 	gap: 12px;
 	color: var(--navy);
 	font-size: 22px;
-	font-weight: bold;
+	font-weight: var(--weight-semibold);
 	letter-spacing: -.06em;
 	text-decoration: none;
 }
@@ -40,6 +40,17 @@
 }
 .navbar-link {
 	color: var(--navy-light);
+}
+
+@media (max-width: 900px) {
+	.site-nav {
+		gap: 18px;
+		margin-left: 30px;
+	}
+
+	.navbar-link {
+		display: none;
+	}
 }
 
 @media (max-width: 720px) {

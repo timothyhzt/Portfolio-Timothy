@@ -11,5 +11,5 @@ export const puzzlePieces = [
   { name: 'Skills', id: 'skills', className: 'puzzle-piece-middle-left', image: puzzleMiddleLeft, titlePosition: { x: 31, y: 48 } },
   { name: 'Process', id: 'process', className: 'puzzle-piece-middle-right', image: puzzleMiddleRight, titlePosition: { x: 69, y: 47 } },
   { name: 'Projects', id: 'projects', className: 'puzzle-piece-bottom-left', image: puzzleBottomLeft, titlePosition: { x: 31, y: 76 } },
-  { name: 'Next', id: 'next', className: 'puzzle-piece-bottom-right', image: puzzleBottomRight, titlePosition: { x: 68, y: 75 } }
+  { name: 'Contact', id: 'contact', className: 'puzzle-piece-bottom-right', image: puzzleBottomRight, titlePosition: { x: 68, y: 75 } }
 ];

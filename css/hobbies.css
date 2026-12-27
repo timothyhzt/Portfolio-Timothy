@@ -152,14 +152,14 @@
 .hobby-copy h3 {
 	margin: 0;
 	font-size: clamp(24px, 2.2vw, 34px);
-	font-weight: normal;
+	font-weight: var(--weight-regular);
 	line-height: 1.04;
 }
 
 .hobby-copy p {
 	margin: 0;
 	max-width: 100%;
-	font-family: Arial, sans-serif;
+	font-family: var(--font-primary);
 	font-size: 12px;
 	line-height: 1.6;
 }

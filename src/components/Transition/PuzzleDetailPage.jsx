@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import { usePuzzleTransition } from './PuzzleTransitionProvider';
 
-const detailOrder = ['background', 'passions', 'skills', 'process', 'projects', 'next'];
+const detailOrder = ['background', 'passions', 'skills', 'process', 'projects', 'contact'];
 
 function PuzzleDetailPage({ pieceId, eyebrow, title, intro, tone = 'cream', children }) {
   const { route, transition, navigate, startReverse } = usePuzzleTransition();
@@ -15,7 +15,7 @@ function PuzzleDetailPage({ pieceId, eyebrow, title, intro, tone = 'cream', chil
     skills: 'Skills',
     process: 'Process',
     projects: 'Projects',
-    next: 'Next'
+    contact: 'Contact'
   };
 
   return (

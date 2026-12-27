@@ -6,8 +6,7 @@ import Passions from './components/Passions/Passions.jsx';
 import Process from './components/Process/Process.jsx';
 import Projects from './components/Projects/Projects.jsx';
 import Skills from './components/Skills/Skills.jsx';
-import Footer from './components/Footer/Footer.jsx';
-import Next from './components/Next/Next.jsx';
+import Contact from './components/Contact/Contact.jsx';
 import { useRef } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
@@ -25,7 +24,7 @@ const routeComponents = {
   process: Process,
   projects: Projects,
   skills: Skills,
-  next: Next
+  contact: Contact
 };
 
 function AppContent() {
@@ -36,7 +35,7 @@ function AppContent() {
     if (!route || !pageRef.current) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    gsap.fromTo(pageRef.current.querySelectorAll('.dedicated-back, .section-content, .reflection, .site-footer'), {
+    gsap.fromTo(pageRef.current.querySelectorAll('.dedicated-back, .section-content, .reflection'), {
       y: 24,
       opacity: 0
     }, {
@@ -69,7 +68,6 @@ function AppContent() {
         <Hero />
         <About />
       </main>
-      <Footer />
     </>
   );
 }
