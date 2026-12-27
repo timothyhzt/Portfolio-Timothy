@@ -1,78 +1,238 @@
-/* Navbar styles. */
-.site-navbar {
-	height: 88px;
+/* Persistent desktop editorial rail. */
+.nav-rail {
+	position: fixed;
+	top: 0;
+	bottom: 0;
+	left: 0;
+	z-index: 80;
+	width: 68px;
 	display: flex;
-	align-items: center;
-	justify-content: space-between;
+	flex-direction: column;
+	align-items: flex-start;
+	padding: 20px 12px;
+	border-right: 1px solid rgba(20, 43, 58, .12);
+	background: rgba(251, 248, 241, .88);
+	backdrop-filter: blur(8px);
+	overflow: hidden;
 	font-family: var(--font-primary);
-	font-size: 12px;
+	transition: width var(--motion-ui) var(--ease-standard),
+		background-color var(--motion-ui) var(--ease-standard);
+}
+
+.nav-rail:hover,
+.nav-rail:focus-within {
+	width: 168px;
+	background: rgba(251, 248, 241, .98);
+}
+
+.nav-rail__mark {
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	color: var(--navy);
+	transition: background-color var(--motion-fast) var(--ease-standard),
+		color var(--motion-fast) var(--ease-standard),
+		opacity var(--motion-fast) var(--ease-standard),
+		transform var(--motion-fast) var(--ease-standard);
+}
+
+.nav-rail__mark img,
+.mobile-nav__mark img {
+	display: block;
+	width: 44px;
+	height: 44px;
+	object-fit: contain;
+}
+
+.nav-rail__mark:hover,
+.nav-rail__mark:focus-visible {
+	opacity: .82;
+	transform: scale(1.04);
+}
+
+.nav-rail__links {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	margin-top: clamp(52px, 12vh, 120px);
+}
+
+.nav-rail__link {
+	display: grid;
+	grid-template-columns: 44px 112px;
+	align-items: center;
+	min-height: 44px;
+	color: var(--navy-light);
+	font-size: 10px;
+	font-weight: var(--weight-semibold);
 	letter-spacing: var(--tracking-wide);
 	text-transform: uppercase;
+	white-space: nowrap;
 }
-.navbar-logo {
-	display: flex;
-	align-items: center;
-	gap: 12px;
+
+.nav-rail__marker {
+	justify-self: center;
+	width: 10px;
+	height: 10px;
+	border: 1px solid rgba(20, 43, 58, .48);
+	border-radius: 50%;
+	transition: transform var(--motion-fast) var(--ease-standard),
+		background-color var(--motion-fast) var(--ease-standard),
+		border-color var(--motion-fast) var(--ease-standard);
+}
+
+.nav-rail__label {
+	opacity: 0;
+	transform: translateX(-4px);
+	transition: opacity var(--motion-fast) var(--ease-standard),
+		transform var(--motion-fast) var(--ease-standard);
+}
+
+.nav-rail:hover .nav-rail__label,
+.nav-rail:focus-within .nav-rail__label {
+	opacity: 1;
+	transform: translateX(0);
+}
+
+.nav-rail__link:hover .nav-rail__marker,
+.nav-rail__link:focus-visible .nav-rail__marker {
+	transform: scale(1.18);
+	border-color: var(--navy);
+}
+
+.nav-rail__link.is-active {
 	color: var(--navy);
-	font-size: 22px;
-	font-weight: var(--weight-semibold);
-	letter-spacing: -.06em;
-	text-decoration: none;
-}
-.navbar-logo img {
-	height: 40px;
-	width: auto;
-}
-.navbar-logo span {
-	color: var(--blue);
-}
-.site-nav {
-	display: flex;
-	gap: 36px;
-	margin-left: 110px;
-}
-.site-nav a, .navbar-link {
-	border-bottom: 1px solid transparent;
-	padding-bottom: 4px;
-}
-.site-nav a:hover, .navbar-link:hover, .text-link:hover {
-	border-color: currentColor;
-}
-.navbar-link {
-	color: var(--navy-light);
 }
 
-@media (max-width: 900px) {
-	.site-nav {
-		gap: 18px;
-		margin-left: 30px;
-	}
+.nav-rail__link.is-active .nav-rail__marker {
+	width: 12px;
+	height: 12px;
+	border: 3px solid var(--navy);
+	background: var(--beige);
+}
 
-	.navbar-link {
-		display: none;
-	}
+.nav-rail__link:focus-visible,
+.nav-rail__mark:focus-visible,
+.mobile-nav a:focus-visible,
+.mobile-nav button:focus-visible {
+	outline: 3px solid var(--blue);
+	outline-offset: 4px;
+}
+
+.mobile-nav {
+	display: none;
 }
 
 @media (max-width: 720px) {
-	.site-navbar {
+	.nav-rail {
+		display: none;
+	}
+
+	.mobile-nav {
+		position: sticky;
+		top: 0;
+		z-index: 80;
 		height: 74px;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 0 22px;
+		border-bottom: 1px solid rgba(20, 43, 58, .12);
+		background: rgba(251, 248, 241, .94);
+		backdrop-filter: blur(8px);
+		font-family: var(--font-primary);
 	}
-	.navbar-logo {
-		font-size: 16px;
-		gap: 7px;
+
+	.mobile-nav__mark {
+		display: grid;
+		place-items: center;
+		width: 40px;
+		height: 40px;
+		color: var(--navy);
 	}
-	.navbar-logo img {
-		height: 34px;
+
+	.mobile-nav__mark img {
+		width: 40px;
+		height: 40px;
 	}
-	.site-nav {
+
+	.mobile-nav__toggle {
+		display: inline-flex;
+		align-items: center;
 		gap: 10px;
-		font-size: 9px;
-		margin-left: 0;
+		min-height: 44px;
+		border: 0;
+		background: transparent;
+		color: var(--navy);
+		font-family: var(--font-primary);
+		font-size: 10px;
+		font-weight: var(--weight-semibold);
+		letter-spacing: var(--tracking-wide);
+		text-transform: uppercase;
 	}
-	.site-nav a:nth-child(n+3) {
-		display: none;
+
+	.mobile-nav__toggle span:last-child {
+		font-size: 16px;
 	}
-	.navbar-link {
-		display: none;
+
+	.mobile-nav__menu {
+		position: fixed;
+		top: 74px;
+		right: 0;
+		bottom: 0;
+		left: 0;
+		z-index: 79;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		padding: 22px;
+		background: rgba(251, 248, 241, .98);
+		opacity: 0;
+		visibility: hidden;
+		transform: translateY(-8px);
+		transition: opacity var(--motion-ui) var(--ease-standard),
+			visibility var(--motion-ui) var(--ease-standard),
+			transform var(--motion-ui) var(--ease-standard);
+	}
+
+	.mobile-nav__menu.is-open {
+		opacity: 1;
+		visibility: visible;
+		transform: translateY(0);
+	}
+
+	.mobile-nav__menu a {
+		display: grid;
+		grid-template-columns: 1fr 12px;
+		align-items: center;
+		min-height: 64px;
+		border-bottom: 1px solid rgba(20, 43, 58, .14);
+		color: var(--navy);
+		font-size: clamp(24px, 8vw, 36px);
+		font-weight: var(--weight-semibold);
+		letter-spacing: -.04em;
+	}
+
+	.mobile-nav__menu a i {
+		width: 10px;
+		height: 10px;
+		border: 1px solid var(--navy);
+		border-radius: 50%;
+		justify-self: end;
+	}
+
+	.mobile-nav__menu a.is-active i {
+		border: 3px solid var(--navy);
+		background: var(--beige);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.nav-rail,
+	.nav-rail__label,
+	.nav-rail__marker,
+	.mobile-nav__menu {
+		transition: none;
 	}
 }

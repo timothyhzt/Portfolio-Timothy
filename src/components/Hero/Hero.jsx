@@ -1,11 +1,11 @@
 import Puzzle from '../Puzzle/Puzzle.jsx';
-import { usePuzzleTransition } from '../Transition/PuzzleTransitionProvider';
+import { usePuzzleTransition } from '../Transition/PuzzleTransitionProvider.jsx';
 import { useRef } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import heroData from '../../data/hero.json';
 
-function About() {
+function Hero() {
   const { navigate, transition } = usePuzzleTransition();
   const heroRef = useRef(null);
 
@@ -94,4 +94,4 @@ function About() {
   );
 }
 
-export default About;
+export default Hero;

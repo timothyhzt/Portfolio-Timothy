@@ -6,7 +6,7 @@ import puzzleTopLeft from '../../assets/hero-puzzle-assets/puzzle_piece-top left
 import puzzleTopRight from '../../assets/hero-puzzle-assets/puzzle_piece-top right v2.png';
 
 export const puzzlePieces = [
-  { name: 'Background', id: 'background', className: 'puzzle-piece-top-left', image: puzzleTopLeft, titlePosition: { x: 32, y: 25 } },
+  { name: 'About', id: 'background', className: 'puzzle-piece-top-left', image: puzzleTopLeft, titlePosition: { x: 32, y: 25 } },
   { name: 'Passions', id: 'passions', className: 'puzzle-piece-top-right', image: puzzleTopRight, titlePosition: { x: 69, y: 24 } },
   { name: 'Skills', id: 'skills', className: 'puzzle-piece-middle-left', image: puzzleMiddleLeft, titlePosition: { x: 31, y: 48 } },
   { name: 'Process', id: 'process', className: 'puzzle-piece-middle-right', image: puzzleMiddleRight, titlePosition: { x: 69, y: 47 } },

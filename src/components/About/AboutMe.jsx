@@ -225,7 +225,7 @@ function createJourneyPath(points) {
   )).join(' ');
 }
 
-function Background() {
+function About() {
   const journeyRef = useRef(null);
   const stops = [
     ...background.milestones.map((item) => ({ item, kind: 'past' })),
@@ -481,4 +481,4 @@ function Background() {
   );
 }
 
-export default Background;
+export default About;

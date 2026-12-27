@@ -4,11 +4,12 @@ import gsap from 'gsap';
 
 const PuzzleTransitionContext = createContext(null);
 
-const routeComponents = new Set(['background', 'passions', 'skills', 'process', 'projects', 'contact']);
+const routeComponents = new Set(['background', 'about', 'passions', 'skills', 'process', 'projects', 'contact']);
 
 const getRoute = () => {
   if (!window.location.hash.startsWith('#/')) return null;
   const route = window.location.hash.slice(2).split('/')[0];
+  if (route === 'about') return 'background';
   return routeComponents.has(route) ? route : null;
 };
 
@@ -167,6 +168,7 @@ export function PuzzleTransitionProvider({ children }) {
     if (!element) return;
     puzzleTargets.current.set(targetRoute, element);
   }, []);
+
 
   const runReverseToPuzzle = useCallback((targetRoute) => {
     const clone = cloneRef.current;
@@ -421,6 +423,24 @@ export function PuzzleTransitionProvider({ children }) {
     return true;
   }, [clearTransition, navigate]);
 
+  const navigateViaPuzzle = useCallback((destinationRoute) => {
+    if (activeRef.current) return false;
+    if (route !== null) {
+      navigate(destinationRoute);
+      return true;
+    }
+
+    const targetImage = puzzleTargets.current.get(destinationRoute);
+    const sourcePiece = targetImage?.closest('.puzzle-piece');
+    if (!sourcePiece) {
+      navigate(destinationRoute);
+      return true;
+    }
+
+    gsap.getTweensOf(document.querySelectorAll('.puzzle-piece, .puzzle-piece img')).forEach((tween) => tween.pause());
+    return startForward(sourcePiece, destinationRoute);
+  }, [navigate, route, startForward]);
+
   const startReverse = useCallback((sourceRoute, destinationElement) => {
     if (activeRef.current || !destinationElement) return false;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -542,6 +562,7 @@ export function PuzzleTransitionProvider({ children }) {
       navigate,
       startForward,
       startReverse,
+      navigateViaPuzzle,
       registerDestinationTarget,
       registerPuzzleTarget
     }}>

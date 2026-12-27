@@ -1,11 +1,8 @@
 import PropTypes from 'prop-types';
-import { usePuzzleTransition } from './PuzzleTransitionProvider';
 
 const detailOrder = ['background', 'passions', 'skills', 'process', 'projects', 'contact'];
 
 function PuzzleDetailPage({ pieceId, eyebrow, title, intro, tone = 'cream', children }) {
-  const { route, transition, startReverse } = usePuzzleTransition();
-
   return (
     <section
       className={`puzzle-detail page-section puzzle-detail--${tone}`}
@@ -13,21 +10,6 @@ function PuzzleDetailPage({ pieceId, eyebrow, title, intro, tone = 'cream', chil
       aria-labelledby={`${pieceId}-title`}
     >
       <div className="section-content puzzle-detail__content">
-        <div className="puzzle-detail__utility">
-          <button
-            type="button"
-            className="about-hub-return"
-            onClick={() => {
-              if (transition.active) return;
-              const image = document.querySelector('.dedicated-piece-anchor img');
-              startReverse(route, image);
-            }}
-            disabled={transition.active}
-          >
-            <span aria-hidden="true">↖</span>
-            <span>About</span>
-          </button>
-        </div>
         <header className="puzzle-detail__header">
           <p className="eyebrow">{eyebrow}</p>
           <h2 id={`${pieceId}-title`}>{title}</h2>

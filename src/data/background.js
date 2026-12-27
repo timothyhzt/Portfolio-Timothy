@@ -2,7 +2,7 @@
 // paths such as /background/first-project.png in the image field.
 const background = {
   intro: {
-    eyebrow: 'My Background',
+    eyebrow: 'About Me',
     title: 'How I Got Here',
     description: 'TODO: Write a short introduction to your journey.'
   },

@@ -1,6 +1,6 @@
 import Navbar from './components/Navbar/Navbar.jsx';
-import About from './components/About/About.jsx';
-import Background from './components/Background/Background.jsx';
+import Hero from './components/Hero/Hero.jsx';
+import About from './components/About/AboutMe.jsx';
 import Passions from './components/Passions/Passions.jsx';
 import Process from './components/Process/Process.jsx';
 import Projects from './components/Projects/Projects.jsx';
@@ -18,7 +18,7 @@ import DestinationPieceAnchor from './components/Transition/DestinationPieceAnch
 gsap.registerPlugin(useGSAP);
 
 const routeComponents = {
-  background: Background,
+  background: About,
   passions: Passions,
   process: Process,
   projects: Projects,
@@ -64,7 +64,7 @@ function AppContent() {
     <>
       <Navbar />
       <main>
-        <About />
+        <Hero />
       </main>
     </>
   );
