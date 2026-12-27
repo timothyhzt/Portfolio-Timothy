@@ -193,13 +193,6 @@
 	outline-offset: 5px;
 }
 
-.puzzle-detail--navy .puzzle-detail__nav {
-	border-color: rgba(242, 234, 219, .18);
-}
-
-.puzzle-detail--navy .puzzle-detail__nav a {
-	color: var(--cream);
-}
 
 @keyframes contact-row-in {
 	from {

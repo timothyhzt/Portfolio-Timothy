@@ -4,19 +4,7 @@ import { usePuzzleTransition } from './PuzzleTransitionProvider';
 const detailOrder = ['background', 'passions', 'skills', 'process', 'projects', 'contact'];
 
 function PuzzleDetailPage({ pieceId, eyebrow, title, intro, tone = 'cream', children }) {
-  const { route, transition, navigate, startReverse } = usePuzzleTransition();
-  const index = detailOrder.indexOf(pieceId);
-  const previous = index > 0 ? detailOrder[index - 1] : null;
-  const next = index < detailOrder.length - 1 ? detailOrder[index + 1] : null;
-
-  const labels = {
-    background: 'Background',
-    passions: 'Passions',
-    skills: 'Skills',
-    process: 'Process',
-    projects: 'Projects',
-    contact: 'Contact'
-  };
+  const { route, transition, startReverse } = usePuzzleTransition();
 
   return (
     <section
@@ -25,6 +13,21 @@ function PuzzleDetailPage({ pieceId, eyebrow, title, intro, tone = 'cream', chil
       aria-labelledby={`${pieceId}-title`}
     >
       <div className="section-content puzzle-detail__content">
+        <div className="puzzle-detail__utility">
+          <button
+            type="button"
+            className="about-hub-return"
+            onClick={() => {
+              if (transition.active) return;
+              const image = document.querySelector('.dedicated-piece-anchor img');
+              startReverse(route, image);
+            }}
+            disabled={transition.active}
+          >
+            <span aria-hidden="true">↖</span>
+            <span>About</span>
+          </button>
+        </div>
         <header className="puzzle-detail__header">
           <p className="eyebrow">{eyebrow}</p>
           <h2 id={`${pieceId}-title`}>{title}</h2>
@@ -32,26 +35,6 @@ function PuzzleDetailPage({ pieceId, eyebrow, title, intro, tone = 'cream', chil
         </header>
 
         <div className="puzzle-detail__body">{children}</div>
-
-        <nav className="puzzle-detail__nav" aria-label={`${labels[pieceId]} page navigation`}>
-          {previous ? (
-            <a href={`#/${previous}`} onClick={(event) => { event.preventDefault(); navigate(previous); }}>← <span>{labels[previous]}</span></a>
-          ) : <span />}
-          <button
-            type="button"
-            className="dedicated-back"
-            onClick={() => {
-              if (transition.active) return;
-              const image = document.querySelector('.dedicated-piece-anchor img');
-              startReverse(route, image);
-            }}
-          >
-            <span aria-hidden="true">←</span> Back to puzzle
-          </button>
-          {next ? (
-            <a href={`#/${next}`} onClick={(event) => { event.preventDefault(); navigate(next); }}><span>{labels[next]}</span> →</a>
-          ) : <span />}
-        </nav>
       </div>
     </section>
   );

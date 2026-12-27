@@ -1,0 +1,22 @@
+{
+  "name": {
+    "first": "TIMOTHY",
+    "last": "TU"
+  },
+  "descriptor": "Frontend Developer & Builder",
+  "intro": "I build thoughtful digital experiences where design, technology, and real people meet.",
+  "currently": [
+    {
+      "label": "Building",
+      "text": "Redemption"
+    },
+    {
+      "label": "Exploring",
+      "text": "Minecraft Modding"
+    }
+  ],
+  "cta": {
+    "label": "Explore",
+    "target": "projects"
+  }
+}

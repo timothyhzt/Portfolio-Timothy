@@ -146,7 +146,16 @@ export function PuzzleTransitionProvider({ children }) {
     activeRef.current = false;
     directionRef.current = null;
     setTransition({ active: false, direction: null, route: null });
-    if (target) gsap.set(target, { opacity: 1, scale: 1, clearProps: 'transform' });
+    if (target) gsap.set(target, {
+      x: 0,
+      y: 0,
+      rotation: 0,
+      rotationX: 0,
+      rotationY: 0,
+      scale: 1,
+      opacity: 1,
+      clearProps: 'transform'
+    });
   }, []);
 
   const registerDestinationTarget = useCallback((targetRoute, element) => {
@@ -172,18 +181,31 @@ export function PuzzleTransitionProvider({ children }) {
       onComplete: () => {
         const otherPieces = Array.from(document.querySelectorAll('.puzzle-piece'))
           .filter((piece) => piece !== element);
-        gsap.set(element, { opacity: 1 });
+        gsap.set(element, {
+          x: 0,
+          y: 0,
+          rotation: 0,
+          rotationX: 0,
+          rotationY: 0,
+          scale: 1,
+          opacity: 1,
+          clearProps: 'transform'
+        });
         const puzzleLabels = document.querySelectorAll('.puzzle-label');
         gsap.set(puzzleLabels, { opacity: 1, visibility: 'visible' });
         gsap.set(puzzleLabels, { clearProps: 'opacity,visibility' });
         gsap.to(otherPieces, {
           x: 0,
           y: 0,
+          rotation: 0,
+          rotationX: 0,
+          rotationY: 0,
           opacity: 1,
           scale: 1,
           duration: 0.18,
           stagger: 0.025,
-          ease: 'power3.out'
+          ease: 'power3.out',
+          clearProps: 'transform'
         });
         clearTransition(clone, element);
       }

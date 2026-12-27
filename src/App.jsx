@@ -1,5 +1,4 @@
 import Navbar from './components/Navbar/Navbar.jsx';
-import Hero from './components/Hero/Hero.jsx';
 import About from './components/About/About.jsx';
 import Background from './components/Background/Background.jsx';
 import Passions from './components/Passions/Passions.jsx';
@@ -35,7 +34,7 @@ function AppContent() {
     if (!route || !pageRef.current) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    gsap.fromTo(pageRef.current.querySelectorAll('.dedicated-back, .section-content, .reflection'), {
+    gsap.fromTo(pageRef.current.querySelectorAll('.section-content, .reflection'), {
       y: 24,
       opacity: 0
     }, {
@@ -64,8 +63,7 @@ function AppContent() {
   return (
     <>
       <Navbar />
-      <main id="top">
-        <Hero />
+      <main>
         <About />
       </main>
     </>

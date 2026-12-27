@@ -48,11 +48,10 @@ function Puzzle() {
     }
 
     if (transition.active && transition.direction === 'reverse') {
-      gsap.set(pieces, { x: 0, y: 0, rotation: 0, scale: 1, opacity: 1 });
-      gsap.set(puzzleRef.current.querySelectorAll('.puzzle-label'), { opacity: 1 });
-      gsap.set(puzzleRef.current.querySelectorAll('.puzzle-label'), { clearProps: 'opacity,visibility' });
+      gsap.set(pieces, { x: 0, y: 0, rotation: 0, scale: 0.7, opacity: 0 });
+      gsap.set(puzzleRef.current.querySelectorAll('.puzzle-label'), { opacity: 0, visibility: 'hidden' });
       hasAssembledRef.current = true;
-      hoverReadyRef.current = true;
+      hoverReadyRef.current = false;
       return;
     }
 

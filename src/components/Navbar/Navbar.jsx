@@ -2,10 +2,10 @@ import logo from '../../assets/TimLogo.png';
 import { usePuzzleTransition } from '../Transition/PuzzleTransitionProvider';
 
 function Navbar() {
-  const { route, navigate } = usePuzzleTransition();
-  const homeHref = route ? '#/' : '#top';
+  const { route, navigate, startReverse } = usePuzzleTransition();
+  const homeHref = '#/';
   const puzzleLinks = [
-    ['About', '#about', 'about'],
+    ['Home', '#/', 'home'],
     ['Background', '#/background', 'background'],
     ['Skills', '#/skills', 'skills'],
     ['Projects', '#/projects', 'projects'],
@@ -14,7 +14,16 @@ function Navbar() {
 
   return (
     <nav className="site-navbar" aria-label="Main navigation">
-      <a className="navbar-logo" href={homeHref} onClick={(event) => { event.preventDefault(); navigate(); }} aria-label="Timothy Tu home">
+      <a className="navbar-logo" href={homeHref} onClick={(event) => {
+        event.preventDefault();
+        if (route) {
+          const image = document.querySelector('.dedicated-piece-anchor img');
+          if (!startReverse(route, image)) navigate();
+        } else {
+          navigate();
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+      }} aria-label="Timothy Tu home">
         <img src={logo} alt="" />
         <span>Timothy Tu</span>
       </a>
@@ -25,11 +34,13 @@ function Navbar() {
             key={label}
             onClick={(event) => {
               event.preventDefault();
-              if (target === 'about') {
+              if (target === 'home') {
                 if (route) {
-                  navigate();
+                  const image = document.querySelector('.dedicated-piece-anchor img');
+                  if (!startReverse(route, image)) navigate();
                 } else {
-                  document.querySelector('#about')?.scrollIntoView({ behavior: 'smooth' });
+                  navigate();
+                  window.scrollTo({ top: 0, behavior: 'instant' });
                 }
                 return;
               }

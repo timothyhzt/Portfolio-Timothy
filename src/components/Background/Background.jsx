@@ -476,11 +476,6 @@ function Background() {
 
         <OutsideDevelopment interests={background.interests || []} />
 
-        <div className="journey-ending">
-          <a className="journey-ending__link" href="#/contact">
-            Continue to Contact <span aria-hidden="true">→</span>
-          </a>
-        </div>
       </div>
     </PuzzleDetailPage>
   );
