@@ -6,6 +6,8 @@ import { puzzlePieces } from '../Puzzle/puzzleData';
 function SectionSwapTransition({ currentSection, destinationSection, onNavigate, onComplete }) {
   const stageRef = useRef(null);
   const pieceRef = useRef(null);
+  const frontFaceRef = useRef(null);
+  const backFaceRef = useRef(null);
   const timelineRef = useRef(null);
 
   useLayoutEffect(() => {
@@ -20,7 +22,14 @@ function SectionSwapTransition({ currentSection, destinationSection, onNavigate,
       return undefined;
     }
 
+    [currentPiece.image, destinationPiece.image].forEach((source) => {
+      const image = new Image();
+      image.src = source;
+    });
+
     gsap.set(stageRef.current, { opacity: 1, visibility: 'visible' });
+    gsap.set(frontFaceRef.current, { autoAlpha: 1 });
+    gsap.set(backFaceRef.current, { autoAlpha: 1 });
     gsap.set(pieceRef.current, {
       transformPerspective: 1200,
       transformOrigin: '50% 50%',
@@ -43,7 +52,9 @@ function SectionSwapTransition({ currentSection, destinationSection, onNavigate,
           ease: 'power2.out'
         })
         .call(() => {
-          gsap.set(pieceRef.current, { rotationY: 180 });
+          gsap.set(frontFaceRef.current, { autoAlpha: 0, zIndex: 1 });
+          gsap.set(backFaceRef.current, { autoAlpha: 1, zIndex: 2 });
+          gsap.set(pieceRef.current, { rotationY: 0 });
         })
         .call(onNavigate)
         .to(pieceRef.current, {
@@ -72,11 +83,22 @@ function SectionSwapTransition({ currentSection, destinationSection, onNavigate,
           force3D: true
         }, 'approach')
         .to(pieceRef.current, {
-          rotationY: 180,
-          duration: 0.52,
+          rotationY: 90,
+          duration: 0.26,
           ease: 'power2.inOut',
           force3D: true
         }, 'approach+=0.08')
+        .call(() => {
+          gsap.set(frontFaceRef.current, { autoAlpha: 0, zIndex: 1 });
+          gsap.set(backFaceRef.current, { autoAlpha: 1, zIndex: 2 });
+          gsap.set(pieceRef.current, { rotationY: -90 });
+        }, null, 'approach+=0.34')
+        .to(pieceRef.current, {
+          rotationY: 0,
+          duration: 0.26,
+          ease: 'power2.inOut',
+          force3D: true
+        }, 'approach+=0.34')
         .addLabel('navigate', 'approach+=0.54')
         .call(onNavigate, null, 'navigate')
         .to(pieceRef.current, {
@@ -101,10 +123,10 @@ function SectionSwapTransition({ currentSection, destinationSection, onNavigate,
   return (
     <div className="puzzle-swap-stage" ref={stageRef} aria-hidden="true">
       <div className="puzzle-swap-piece" ref={pieceRef}>
-        <div className="puzzle-swap-face puzzle-swap-face--front">
+        <div className="puzzle-swap-face puzzle-swap-face--front" ref={frontFaceRef}>
           {currentPiece && <img src={currentPiece.image} alt="" />}
         </div>
-        <div className="puzzle-swap-face puzzle-swap-face--back">
+        <div className="puzzle-swap-face puzzle-swap-face--back" ref={backFaceRef}>
           {destinationPiece && <img src={destinationPiece.image} alt="" />}
         </div>
       </div>
