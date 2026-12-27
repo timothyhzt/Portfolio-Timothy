@@ -27,11 +27,12 @@ const routeComponents = {
 };
 
 function AppContent() {
-  const { route } = usePuzzleTransition();
+  const { route, transition } = usePuzzleTransition();
   const pageRef = useRef(null);
 
   useGSAP(() => {
     if (!route || !pageRef.current) return;
+    if (transition.active && transition.direction === 'swap') return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     gsap.fromTo(pageRef.current.querySelectorAll('.section-content, .reflection'), {

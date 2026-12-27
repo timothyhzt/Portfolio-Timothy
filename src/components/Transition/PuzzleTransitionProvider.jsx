@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
 import gsap from 'gsap';
+import SectionSwapTransition from './SectionSwapTransition';
 
 const PuzzleTransitionContext = createContext(null);
 
@@ -21,6 +22,7 @@ const getClockwiseUprightTarget = (currentRotation) => {
 export function PuzzleTransitionProvider({ children }) {
   const [route, setRoute] = useState(getRoute);
   const [transition, setTransition] = useState({ active: false, direction: null, route: null });
+  const [swapRequest, setSwapRequest] = useState(null);
   const layerRef = useRef(null);
   const cloneRef = useRef(null);
   const timelineRef = useRef(null);
@@ -437,9 +439,9 @@ export function PuzzleTransitionProvider({ children }) {
       return true;
     }
 
-    gsap.getTweensOf(document.querySelectorAll('.puzzle-piece, .puzzle-piece img')).forEach((tween) => tween.pause());
-    return startForward(sourcePiece, destinationRoute);
-  }, [navigate, route, startForward]);
+    sourcePiece.click();
+    return true;
+  }, [navigate, route]);
 
   const startReverse = useCallback((sourceRoute, destinationElement) => {
     if (activeRef.current || !destinationElement) return false;
@@ -550,6 +552,63 @@ export function PuzzleTransitionProvider({ children }) {
     return true;
   }, [clearTransition, navigate]);
 
+  const normalizeSection = useCallback((sectionRoute) => {
+    if (!sectionRoute || sectionRoute === 'home') return null;
+    if (sectionRoute === 'about') return 'background';
+    if (sectionRoute.startsWith('projects/')) return 'projects';
+    return routeComponents.has(sectionRoute) ? sectionRoute : null;
+  }, []);
+
+  const startSectionSwap = useCallback((destinationRoute) => {
+    if (activeRef.current) return false;
+    const currentSection = route;
+    const normalizedDestination = normalizeSection(destinationRoute);
+
+    if (!normalizedDestination) return false;
+    if (currentSection === normalizedDestination) return false;
+
+    activeRef.current = true;
+    directionRef.current = 'swap';
+    setTransition({ active: true, direction: 'swap', route: normalizedDestination });
+    setSwapRequest({
+      currentSection,
+      destinationSection: normalizedDestination
+    });
+    return true;
+  }, [normalizeSection, route]);
+
+  const navigateToSection = useCallback((destinationRoute) => {
+    const normalizedDestination = normalizeSection(destinationRoute);
+
+    if (!normalizedDestination) {
+      if (route) {
+        if (startReverse(route, document.querySelector('.dedicated-piece-anchor img'))) return true;
+      }
+      navigate();
+      return true;
+    }
+
+    if (route === normalizedDestination) return false;
+
+    if (route === null) {
+      return navigateViaPuzzle(normalizedDestination);
+    }
+
+    return startSectionSwap(normalizedDestination);
+  }, [navigate, normalizeSection, navigateViaPuzzle, route, startReverse, startSectionSwap]);
+
+  const completeSectionSwap = useCallback(() => {
+    setSwapRequest(null);
+    activeRef.current = false;
+    directionRef.current = null;
+    setTransition({ active: false, direction: null, route: null });
+  }, []);
+
+  const handleSwapNavigate = useCallback(() => {
+    if (!swapRequest) return;
+    navigate(swapRequest.destinationSection);
+  }, [navigate, swapRequest]);
+
   useEffect(() => () => {
     timelineRef.current?.kill();
     cloneRef.current?.remove();
@@ -563,10 +622,19 @@ export function PuzzleTransitionProvider({ children }) {
       startForward,
       startReverse,
       navigateViaPuzzle,
+      navigateToSection,
       registerDestinationTarget,
       registerPuzzleTarget
     }}>
       {children}
+      {swapRequest && (
+        <SectionSwapTransition
+          currentSection={swapRequest.currentSection}
+          destinationSection={swapRequest.destinationSection}
+          onNavigate={handleSwapNavigate}
+          onComplete={completeSectionSwap}
+        />
+      )}
       <div ref={layerRef} className="puzzle-transition-layer" aria-hidden="true" />
     </PuzzleTransitionContext.Provider>
   );

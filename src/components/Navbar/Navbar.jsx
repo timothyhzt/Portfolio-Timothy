@@ -3,7 +3,7 @@ import logo from '../../assets/TimLogo.png';
 import { usePuzzleTransition } from '../Transition/PuzzleTransitionProvider';
 
 function Navbar() {
-  const { route, navigate, startReverse, navigateViaPuzzle } = usePuzzleTransition();
+  const { route, navigate, startReverse, navigateToSection } = usePuzzleTransition();
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef(null);
   const navItems = [
@@ -48,7 +48,7 @@ function Navbar() {
       handleHome();
       return;
     }
-    navigateViaPuzzle(item.puzzleRoute);
+    navigateToSection(item.puzzleRoute);
   };
 
   return (
