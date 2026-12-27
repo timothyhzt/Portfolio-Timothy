@@ -13,8 +13,9 @@
     z-index: -2;
     content: "";
     background:
-        linear-gradient(90deg, rgba(251,248,241,.66) 0%, rgba(251,248,241,.18) 43%, rgba(126,165,168,.16) 100%),
-        var(--pale-blue);
+        linear-gradient(118deg, rgba(251,248,241,.82) 0%, rgba(251,248,241,.34) 47%, rgba(126,165,168,.10) 100%),
+        radial-gradient(circle at 79% 46%, rgba(126,165,168,.13) 0%, rgba(126,165,168,.04) 24%, transparent 46%),
+        linear-gradient(135deg, var(--pale-blue) 0%, #dfeae8 100%);
 }
 
 .puzzle-nav::after {
@@ -32,6 +33,34 @@
         linear-gradient(90deg, rgba(20,43,58,.055) 1px, transparent 1px);
     background-size: 64px 64px;
     mask-image: linear-gradient(135deg, transparent 0%, #000 35%, #000 100%);
+    pointer-events: none;
+}
+
+.puzzle-nav .section-content::before {
+    position: absolute;
+    right: clamp(90px, 13vw, 180px);
+    top: 49%;
+    z-index: -1;
+    width: clamp(280px, 31vw, 470px);
+    height: clamp(280px, 31vw, 470px);
+    content: "";
+    border: 1px solid rgba(20,43,58,.16);
+    border-radius: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.puzzle-nav .section-content::after {
+    position: absolute;
+    right: clamp(24px, 5vw, 72px);
+    bottom: clamp(70px, 9vh, 110px);
+    z-index: -1;
+    width: clamp(160px, 20vw, 280px);
+    height: 1px;
+    content: "";
+    background: rgba(20,43,58,.14);
+    transform: rotate(-18deg);
+    transform-origin: right center;
     pointer-events: none;
 }
 
@@ -413,6 +442,18 @@
         height: 38%;
         opacity: .55;
         background-size: 44px 44px;
+    }
+
+    .puzzle-nav .section-content::before {
+        right: -140px;
+        top: 52%;
+        width: 300px;
+        height: 300px;
+        opacity: .55;
+    }
+
+    .puzzle-nav .section-content::after {
+        display: none;
     }
 
     .about-hero-name {
