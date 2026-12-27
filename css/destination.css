@@ -58,6 +58,118 @@
     width: 100%;
 }
 
+.about-personal {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(230px, .45fr);
+    align-items: start;
+    gap: clamp(36px, 7vw, 88px);
+}
+
+.about-pieces .eyebrow,
+.about-current .eyebrow {
+    margin: 0 0 18px;
+}
+
+.about-pieces__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid rgba(20,43,58,.16);
+}
+
+.about-piece {
+    min-height: 150px;
+    padding: 22px 22px 24px 0;
+    border-bottom: 1px solid rgba(20,43,58,.16);
+}
+
+.about-piece:nth-child(odd) {
+    border-right: 1px solid rgba(20,43,58,.16);
+}
+
+.about-piece:nth-child(even) {
+    padding-left: 22px;
+}
+
+.about-piece h3 {
+    margin: 0 0 10px;
+    color: var(--navy);
+    font-size: clamp(24px, 2.6vw, 34px);
+    font-weight: var(--weight-semibold);
+    letter-spacing: -.04em;
+}
+
+.about-piece p {
+    max-width: 360px;
+    margin: 0;
+    color: var(--navy-light);
+    font-size: 15px;
+    line-height: 1.55;
+}
+
+.about-current {
+    border-top: 1px solid rgba(20,43,58,.16);
+    padding-top: 18px;
+}
+
+.about-current__list {
+    margin: 0;
+}
+
+.about-current__list div {
+    display: grid;
+    gap: 4px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(20,43,58,.14);
+}
+
+.about-current__list dt {
+    color: var(--navy);
+    font-family: var(--font-primary);
+    font-size: 9px;
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+}
+
+.about-current__list dd {
+    margin: 0;
+    color: var(--navy-light);
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+@media (max-width: 900px) {
+    .about-personal {
+        grid-template-columns: 1fr;
+        gap: 38px;
+    }
+
+    .about-current {
+        max-width: 520px;
+    }
+}
+
+@media (max-width: 720px) {
+    .about-pieces__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-piece,
+    .about-piece:nth-child(even) {
+        min-height: 0;
+        padding: 18px 0;
+        border-right: 0;
+    }
+
+    .about-piece h3 {
+        font-size: 26px;
+    }
+
+    .about-current__list div {
+        min-height: 62px;
+    }
+}
+
 
 .background-journey {
     position: relative;

@@ -1,85 +1,37 @@
-// Journey content lives here. Add images under public/background/ and use
-// paths such as /background/first-project.png in the image field.
-const background = {
+const about = {
   intro: {
     eyebrow: 'About Me',
-    title: 'How I Got Here',
-    description: 'TODO: Write a short introduction to your journey.'
+    heading: 'Hey, I’m Timothy.',
+    body: 'I like building things, figuring out how they work, and following ideas far enough to see where they lead. Software is one of the places those interests come together, but it is not the only place.'
   },
-  milestones: [
+  pieces: [
     {
-      id: 'starting-point',
-      number: '01',
-      label: 'Journey',
-      title: 'Where It Started',
-      summary: 'TODO: What first got you interested in programming or technology?',
-      significance: 'TODO: Why was this an important starting point?',
-      growth: 'TODO: What did this lead you to do or learn?',
-      image: '',
-      imageAlt: '',
-      caption: '',
-      relatedProject: null
+      id: 'builder',
+      title: 'Builder',
+      description: 'I enjoy making things and seeing an idea turn into something tangible.'
     },
     {
-      id: 'learning-to-build',
-      number: '02',
-      label: 'Journey',
-      title: 'Learning to Build',
-      summary: 'TODO: Describe an early experience where you started making things.',
-      significance: 'TODO: Why did this experience matter?',
-      growth: 'TODO: What did you learn or change afterward?',
-      image: '',
-      imageAlt: '',
-      caption: '',
-      relatedProject: null
+      id: 'curious',
+      title: 'Curious',
+      description: 'When something catches my attention, I tend to follow it down a rabbit hole.'
     },
     {
-      id: 'redemption',
-      number: '03',
-      label: 'Journey',
-      title: 'Building Redemption',
-      summary: 'TODO: Explain what starting Redemption represented.',
-      significance: 'TODO: Why was this project important to your growth?',
-      growth: 'TODO: What did Redemption make you learn or improve?',
-      image: '',
-      imageAlt: '',
-      caption: '',
-      relatedProject: 'redemption'
+      id: 'games',
+      title: 'Games',
+      description: 'Games shape how I think about interaction, systems, and the details that make an experience feel good.'
     },
     {
-      id: 'minecraft-modding',
-      number: '04',
-      label: 'Journey',
-      title: 'Exploring Minecraft Modding',
-      summary: 'TODO: Explain why you started Minecraft modding.',
-      significance: 'TODO: Why has this been meaningful?',
-      growth: 'TODO: What new things has it exposed you to?',
-      image: '',
-      imageAlt: '',
-      caption: '',
-      relatedProject: 'minecraft-mod'
+      id: 'off-screen',
+      title: 'Off-Screen',
+      description: 'Away from code, I make time for music, tennis, friends, and whatever pulls me outside.'
     }
   ],
-  present: {
-    label: 'You Are Here',
-    title: 'Where I Am Now',
-    description: 'TODO: Describe what you are currently focused on, building, and learning.',
-    approach: 'TODO: What have previous experiences changed about how you approach development?',
-    currentFocus: [
-      { id: 'building', label: 'Building', projectId: 'redemption' },
-      { id: 'exploring', label: 'Exploring', projectId: 'minecraft-mod' },
-      { id: 'learning', label: 'Learning', description: 'TODO: What are you currently learning?' }
-    ]
-  },
-  future: {
-    label: 'Next',
-    title: "Where I'm Going",
-    summary: 'TODO: What kind of developer do you want to become?',
-    growth: 'TODO: What do you want to get better at?',
-    areasOfInterest: 'TODO: What areas interest you?',
-    opportunities: 'TODO: What kinds of opportunities are you looking for?'
-  },
-  interests: []
+  currently: [
+    { id: 'building', label: 'Building', value: 'Redemption' },
+    { id: 'learning', label: 'Learning', value: 'TypeScript and backend fundamentals' },
+    { id: 'playing', label: 'Playing', value: 'TODO: Add what you are playing right now.' },
+    { id: 'exploring', label: 'Exploring', value: 'Designing interactive systems and personal projects' }
+  ]
 };
 
-export default background;
+export default about;
